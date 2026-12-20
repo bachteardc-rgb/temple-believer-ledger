@@ -32,6 +32,14 @@ Apps Script 웹 앱 하나로 조회·연말정산 확인서·법당 태블릿 �
   법당 태블릿은 주소 끝에 `?page=tablet`을 붙여 바로가기로 엽니다.
 - `expandTo200Families()`는 200가족 확장 시험용 함수입니다. 운영 시트가 아니라 복사본에서만 실행하세요.
 
+## Apps Script 배포본 메모 (2026-12-20)
+
+- 이 프로젝트는 `index.html` 원문(약 161KB)을 Apps Script 편집기에 그대로 넣으면 편집기 저장이 실패하고, HtmlService가 내보내는 HTML도 160KB 부근에서 잘릴 수 있어,
+  `gas/index_loader.html`(gzip+base64로 압축한 원문을 브라우저에서 풀어 `document.write`로 실행하는 48KB 짜리 껍데기)을 앱스스크립트의 `index` 파일로 배포했습니다.
+- `doGet`의 `?page=tablet` 치환은 껍데기 안의 `__TBL_INITIAL_PAGE__` 자리를 거쳐 원문에 전달됩니다.
+- 압축 해제(`DecompressionStream`)를 지원하지 않는 아주 오래된 브라우저에서는 GitHub Raw의 `gas/index.html`을 내려받아 실행합니다.
+- 실제 원문을 고치면 `index_loader.html`도 다시 만들어야 합니다(`tmp/gas-verify/index_loader.html` 생성 스크립트 참고).
+
 ---
 
 [화엄세계 — 복지계 DX·AX 경험 공유](https://bachteardc-rgb.github.io/hwaeom/)
